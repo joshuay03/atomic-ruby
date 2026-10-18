@@ -271,6 +271,31 @@ class TestAtomicThreadPool < Minitest::Test
     GC.stress = gc_stress
   end
 
+  def test_scales_up_for_blocking_work_mixed_with_short_cpu_bound_work
+    gc_stress = GC.stress
+    GC.stress = false
+    blocking_count = Atom.new(0)
+    max_blocking_count = Atom.new(0)
+    latch = AtomicCountDownLatch.new(32)
+    pool = AtomicThreadPool.new(size: 1, max_size: 16)
+    32.times do
+      pool << proc do
+        current_blocking_count = blocking_count.swap { |current_count| current_count + 1 }
+        max_blocking_count.swap { |current_max| [current_max, current_blocking_count].max }
+        sleep 0.02
+        blocking_count.swap { |current_count| current_count - 1 }
+        latch.count_down
+      end
+      4.times { pool << proc { run_cpu_bound_work(duration: 0.00005) } }
+    end
+
+    latch.wait
+    assert_operator max_blocking_count.value, :>=, 8
+  ensure
+    pool&.shutdown
+    GC.stress = gc_stress
+  end
+
   def test_scales_up_for_mostly_blocking_work
     pool = AtomicThreadPool.new(size: 1, max_size: 2)
     pool.instance_variable_set(:@active_thread_count, Atom.new(1))

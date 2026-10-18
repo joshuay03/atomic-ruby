@@ -351,6 +351,8 @@ module AtomicRuby
 
         @thread_pool_monitor&.register_worker
         @alive_thread_count.swap { |current_count| current_count + 1 }
+        window_started_at = nil
+        running_cpu_time_at_window_start = nil
 
         begin
           loop do
@@ -373,9 +375,9 @@ module AtomicRuby
 
             @active_thread_count.swap { |current_count| current_count + 1 }
             @capacity_changed.broadcast unless @capacity_changed.waiter_count.zero?
-            if temporary
-              work_started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-              running_cpu_time_at_start = @thread_pool_monitor.snapshot[6]
+            if temporary && window_started_at.nil?
+              window_started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+              running_cpu_time_at_window_start = @thread_pool_monitor.snapshot[6]
             end
             begin
               @thread_pool_monitor&.start_work
@@ -391,12 +393,15 @@ module AtomicRuby
               @thread_pool_monitor&.stop_work
               @active_thread_count.swap { |current_count| current_count - 1 }
               @capacity_changed.broadcast unless @capacity_changed.waiter_count.zero?
-              if temporary && !@queue.empty?
-                elapsed_time = Process.clock_gettime(Process::CLOCK_MONOTONIC) - work_started_at
-                running_cpu_time = @thread_pool_monitor.snapshot[6] - running_cpu_time_at_start
-                if running_cpu_time >= elapsed_time * 1_000_000_000 * AUTOSCALE_RUBY_CPU_SHARE
-                  @ruby_cpu_trim_requested.make_true
-                  @work_available.broadcast
+              if temporary
+                elapsed_time = Process.clock_gettime(Process::CLOCK_MONOTONIC) - window_started_at
+                if elapsed_time >= AUTOSCALE_MAX_WINDOW
+                  running_cpu_time = @thread_pool_monitor.snapshot[6] - running_cpu_time_at_window_start
+                  if !@queue.empty? && running_cpu_time >= elapsed_time * 1_000_000_000 * AUTOSCALE_RUBY_CPU_SHARE
+                    @ruby_cpu_trim_requested.make_true
+                    @work_available.broadcast
+                  end
+                  window_started_at = nil
                 end
               end
             end
