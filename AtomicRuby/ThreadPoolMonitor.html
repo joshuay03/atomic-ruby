@@ -296,9 +296,6 @@
       <pre class="lines">
 
 
-718
-719
-720
 721
 722
 723
@@ -308,10 +305,13 @@
 727
 728
 729
-730</pre>
+730
+731
+732
+733</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 718</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 721</span>
 
 static VALUE rb_cThreadPoolMonitor_register_worker(VALUE self) {
   atomic_ruby_thread_pool_monitor_t *monitor;
@@ -346,9 +346,6 @@ static VALUE rb_cThreadPoolMonitor_register_worker(VALUE self) {
       <pre class="lines">
 
 
-756
-757
-758
 759
 760
 761
@@ -360,10 +357,13 @@ static VALUE rb_cThreadPoolMonitor_register_worker(VALUE self) {
 767
 768
 769
-770</pre>
+770
+771
+772
+773</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 756</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 759</span>
 
 static VALUE rb_cThreadPoolMonitor_snapshot(VALUE self) {
   atomic_ruby_thread_pool_monitor_t *monitor;
@@ -400,9 +400,6 @@ static VALUE rb_cThreadPoolMonitor_snapshot(VALUE self) {
       <pre class="lines">
 
 
-691
-692
-693
 694
 695
 696
@@ -418,10 +415,13 @@ static VALUE rb_cThreadPoolMonitor_snapshot(VALUE self) {
 706
 707
 708
-709</pre>
+709
+710
+711
+712</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 691</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 694</span>
 
 static VALUE rb_cThreadPoolMonitor_start(VALUE self) {
   atomic_ruby_thread_pool_monitor_t *monitor;
@@ -462,14 +462,14 @@ static VALUE rb_cThreadPoolMonitor_start(VALUE self) {
       <pre class="lines">
 
 
-743
-744
-745
 746
-747</pre>
+747
+748
+749
+750</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 743</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 746</span>
 
 <span class='id identifier rubyid_static'>static</span> <span class='const'>VALUE</span> <span class='id identifier rubyid_rb_cThreadPoolMonitor_start_work'>rb_cThreadPoolMonitor_start_work</span><span class='lparen'>(</span><span class='const'>VALUE</span> <span class='kw'>self</span><span class='rparen'>)</span> <span class='lbrace'>{</span>
   <span class='id identifier rubyid_atomic_ruby_thread_pool_worker_state_t'>atomic_ruby_thread_pool_worker_state_t</span> <span class='op'>*</span><span class='id identifier rubyid_state'>state</span> <span class='op'>=</span> <span class='id identifier rubyid_rb_internal_thread_specific_get'>rb_internal_thread_specific_get</span><span class='lparen'>(</span><span class='id identifier rubyid_rb_thread_current'>rb_thread_current</span><span class='lparen'>(</span><span class='rparen'>)</span><span class='comma'>,</span> <span class='id identifier rubyid_atomic_ruby_thread_pool_worker_key'>atomic_ruby_thread_pool_worker_key</span><span class='rparen'>)</span><span class='semicolon'>;</span>
@@ -496,15 +496,15 @@ static VALUE rb_cThreadPoolMonitor_start(VALUE self) {
       <pre class="lines">
 
 
-711
-712
-713
 714
 715
-716</pre>
+716
+717
+718
+719</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 711</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 714</span>
 
 static VALUE rb_cThreadPoolMonitor_stop(VALUE self) {
   atomic_ruby_thread_pool_monitor_t *monitor;
@@ -532,15 +532,15 @@ static VALUE rb_cThreadPoolMonitor_stop(VALUE self) {
       <pre class="lines">
 
 
-749
-750
-751
 752
 753
-754</pre>
+754
+755
+756
+757</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 749</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 752</span>
 
 static VALUE rb_cThreadPoolMonitor_stop_work(VALUE self) {
   atomic_ruby_thread_pool_worker_state_t *state = rb_internal_thread_specific_get(rb_thread_current(), atomic_ruby_thread_pool_worker_key);
@@ -568,19 +568,19 @@ static VALUE rb_cThreadPoolMonitor_stop_work(VALUE self) {
       <pre class="lines">
 
 
-732
-733
-734
 735
 736
 737
 738
 739
 740
-741</pre>
+741
+742
+743
+744</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 732</span>
+      <pre class="code"><span class="info file"># File 'ext/atomic_ruby/atomic_ruby.c', line 735</span>
 
 static VALUE rb_cThreadPoolMonitor_unregister_worker(VALUE self) {
   VALUE thread = rb_thread_current();
@@ -602,7 +602,7 @@ static VALUE rb_cThreadPoolMonitor_unregister_worker(VALUE self) {
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 11:59:30 2026 by
+  Generated on Sun Dec 27 12:56:56 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.2.0).
 </div>
