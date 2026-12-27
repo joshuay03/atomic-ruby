@@ -6,7 +6,7 @@
 <title>
   Class: AtomicRuby::Atom
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
@@ -195,28 +195,6 @@ the current value, retrying if another thread modifies it concurrently.</p>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#make_shareable_if_needed-instance_method" title="#make_shareable_if_needed (instance method)">#<strong>make_shareable_if_needed</strong>(value)  &#x21d2; untyped </a>
-    
-
-    
-  </span>
-  
-  
-  
-  
-  
-  
-  
-
-  
-    <span class="summary_desc"><div class='inline'><p>Makes a value shareable when crossing ractor boundaries.</p></div></span>
-  
-</li>
-
-      
-        <li class="public ">
-  <span class="summary_signature">
-    
       <a href="#swap-instance_method" title="#swap (instance method)">#<strong>swap</strong> {|current_value, arg0| ... } &#x21d2; untyped </a>
     
 
@@ -340,92 +318,7 @@ the current value, retrying if another thread modifies it concurrently.</p>
 
     
       <div class="method_details first">
-  <h3 class="signature first" id="make_shareable_if_needed-instance_method">
-  
-    #<strong>make_shareable_if_needed</strong>(value)  &#x21d2; <tt>untyped</tt> 
-  
-
-  
-
-  
-</h3><div class="docstring">
-  <div class="discussion">
-    <p>Makes a value shareable when crossing ractor boundaries.</p>
-<p>This method ensures ractor safety by automatically making values
-shareable when they need to cross ractor boundaries in Ruby 4.0+.</p>
-
-  </div>
-</div>
-<div class="tags">
-  <p class="tag_title">Parameters:</p>
-<ul class="param">
-  
-    <li>
-      
-        <span class='name'>value</span>
-      
-      
-        <span class='type'>(<tt>untyped</tt>)</span>
-      
-      
-      
-        &mdash;
-        <div class='inline'><p>The value to potentially make shareable</p></div>
-      
-    </li>
-  
-</ul>
-
-<p class="tag_title">Returns:</p>
-<ul class="return">
-  
-    <li>
-      
-      
-        <span class='type'>(<tt>untyped</tt>)</span>
-      
-      
-      
-        &mdash;
-        <div class='inline'><p>The original value or shareable version</p></div>
-      
-    </li>
-  
-</ul>
-
-</div><table class="source_code">
-  <tr>
-    <td>
-      <pre class="lines">
-
-
-109
-110
-111
-112
-113
-114
-115
-116</pre>
-    </td>
-    <td>
-      <pre class="code"><span class="info file"># File 'lib/atomic-ruby/atom.rb', line 109</span>
-
-<span class='kw'>def</span> <span class='id identifier rubyid_make_shareable_if_needed'>make_shareable_if_needed</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
-  <span class='kw'>if</span> <span class='const'><span class='object_link'><a href="../AtomicRuby.html#RACTOR_SAFE-constant" title="AtomicRuby::RACTOR_SAFE (constant)">RACTOR_SAFE</a></span></span> <span class='op'>&amp;&amp;</span>
-     <span class='lparen'>(</span><span class='id identifier rubyid__initialized_ractor'>_initialized_ractor</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span> <span class='op'>||</span> <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_current'>current</span> <span class='op'>!=</span> <span class='id identifier rubyid__initialized_ractor'>_initialized_ractor</span><span class='rparen'>)</span>
-    <span class='const'>Ractor</span><span class='period'>.</span><span class='id identifier rubyid_make_shareable'>make_shareable</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
-  <span class='kw'>else</span>
-    <span class='id identifier rubyid_value'>value</span>
-  <span class='kw'>end</span>
-<span class='kw'>end</span></pre>
-    </td>
-  </tr>
-</table>
-</div>
-    
-      <div class="method_details ">
-  <h3 class="signature " id="swap-instance_method">
+  <h3 class="signature first" id="swap-instance_method">
   
     #<strong>swap</strong> {|current_value, arg0| ... } &#x21d2; <tt>untyped</tt> 
   
@@ -642,9 +535,9 @@ in concurrent environments.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Oct 18 00:13:47 2026 by
+  Generated on Sun Dec 27 10:46:19 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.1.0).
+  0.9.49 (ruby-4.2.0).
 </div>
 
     </div>
