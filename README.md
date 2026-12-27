@@ -268,9 +268,9 @@ puts "Atomic Ruby Atomic Bank Account:     #{results[2].real.round(6)} seconds"
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atom_benchmark.rb
 
-ruby version:            ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin23]
+ruby version:            ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
 concurrent-ruby version: 1.3.8
-atomic-ruby version:     0.16.1
+atomic-ruby version:     0.16.2
 
 Balances:
 Synchronized Bank Account Balance:           975
@@ -278,9 +278,9 @@ Concurrent Ruby Atomic Bank Account Balance: 975
 Atomic Ruby Atomic Bank Account Balance:     975
 
 Benchmark Results:
-Synchronized Bank Account:           5.104959 seconds
-Concurrent Ruby Atomic Bank Account: 5.120305 seconds
-Atomic Ruby Atomic Bank Account:     5.102732 seconds
+Synchronized Bank Account:           5.112845 seconds
+Concurrent Ruby Atomic Bank Account: 5.122505 seconds
+Atomic Ruby Atomic Bank Account:     5.106588 seconds
 ```
 
 </details>
@@ -359,23 +359,23 @@ end
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atomic_boolean_benchmark.rb
 
-ruby version:            ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin23]
+ruby version:            ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
 concurrent-ruby version: 1.3.8
-atomic-ruby version:     0.16.1
+atomic-ruby version:     0.16.2
 
 Warming up --------------------------------------
-          Synchronized Boolean Toggle   165.000 i/100ms
-Concurrent Ruby Atomic Boolean Toggle   132.000 i/100ms
-    Atomic Ruby Atomic Boolean Toggle   119.000 i/100ms
+          Synchronized Boolean Toggle   152.000 i/100ms
+Concurrent Ruby Atomic Boolean Toggle   130.000 i/100ms
+    Atomic Ruby Atomic Boolean Toggle   126.000 i/100ms
 Calculating -------------------------------------
-          Synchronized Boolean Toggle      1.647k (± 2.1%) i/s  (606.98 μs/i) -      8.250k in   5.007598s
-Concurrent Ruby Atomic Boolean Toggle      1.343k (± 1.9%) i/s  (744.55 μs/i) -      6.732k in   5.012307s
-    Atomic Ruby Atomic Boolean Toggle      1.207k (± 1.9%) i/s  (828.31 μs/i) -      6.069k in   5.027033s
+          Synchronized Boolean Toggle      1.575k (± 1.5%) i/s  (635.10 μs/i) -      7.904k in   5.019811s
+Concurrent Ruby Atomic Boolean Toggle      1.295k (± 1.6%) i/s  (772.49 μs/i) -      6.500k in   5.021212s
+    Atomic Ruby Atomic Boolean Toggle      1.260k (± 1.2%) i/s  (793.67 μs/i) -      6.300k in   5.000106s
 
 Comparison:
-          Synchronized Boolean Toggle:     1647.5 i/s
-Concurrent Ruby Atomic Boolean Toggle:     1343.1 i/s - 1.23x  slower
-    Atomic Ruby Atomic Boolean Toggle:     1207.3 i/s - 1.36x  slower
+          Synchronized Boolean Toggle:     1574.6 i/s
+Concurrent Ruby Atomic Boolean Toggle:     1294.5 i/s - 1.22x  slower
+    Atomic Ruby Atomic Boolean Toggle:     1260.0 i/s - 1.25x  slower
 ```
 
 </details>
@@ -443,19 +443,19 @@ end
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atomic_condition_variable_benchmark.rb
 
-ruby version:        ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin23]
-atomic-ruby version: 0.16.1
+ruby version:        ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
+atomic-ruby version: 0.16.2
 
 Warming up --------------------------------------
-      Synchronized Condition Variable Wait/Signal     4.062k i/100ms
-Atomic Ruby Atomic Condition Variable Wait/Signal     4.133k i/100ms
+      Synchronized Condition Variable Wait/Signal     3.255k i/100ms
+Atomic Ruby Atomic Condition Variable Wait/Signal     3.645k i/100ms
 Calculating -------------------------------------
-      Synchronized Condition Variable Wait/Signal     41.923k (± 3.5%) i/s   (23.85 μs/i) -    211.224k in   5.038330s
-Atomic Ruby Atomic Condition Variable Wait/Signal     40.666k (± 3.8%) i/s   (24.59 μs/i) -    206.650k in   5.081595s
+      Synchronized Condition Variable Wait/Signal     38.657k (± 2.3%) i/s   (25.87 μs/i) -    195.300k in   5.052085s
+Atomic Ruby Atomic Condition Variable Wait/Signal     36.132k (± 2.0%) i/s   (27.68 μs/i) -    182.250k in   5.043961s
 
 Comparison:
-      Synchronized Condition Variable Wait/Signal:    41923.4 i/s
-Atomic Ruby Atomic Condition Variable Wait/Signal:    40666.4 i/s - same-ish: difference falls within error
+      Synchronized Condition Variable Wait/Signal:    38657.3 i/s
+Atomic Ruby Atomic Condition Variable Wait/Signal:    36132.3 i/s - 1.07x  slower
 ```
 
 </details>
@@ -518,20 +518,19 @@ end
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atomic_queue_benchmark.rb
 
-ruby version:        ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin23]
-atomic-ruby version: 0.16.1
+ruby version:        ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
+atomic-ruby version: 0.16.2
 
 Warming up --------------------------------------
-      Synchronized Queue Push/Pop   184.000 i/100ms
-Atomic Ruby Atomic Queue Push/Pop   149.000 i/100ms
+      Synchronized Queue Push/Pop   170.000 i/100ms
+Atomic Ruby Atomic Queue Push/Pop   142.000 i/100ms
 Calculating -------------------------------------
-      Synchronized Queue Push/Pop      1.819k (± 2.0%) i/s  (549.73 μs/i) -      9.200k in   5.057550s
-Atomic Ruby Atomic Queue Push/Pop      1.493k (± 1.9%) i/s  (669.87 μs/i) -      7.599k in   5.090319s
+      Synchronized Queue Push/Pop      1.771k (± 2.1%) i/s  (564.65 μs/i) -      9.010k in   5.087503s
+Atomic Ruby Atomic Queue Push/Pop      1.443k (± 1.5%) i/s  (693.01 μs/i) -      7.242k in   5.018807s
 
 Comparison:
-      Synchronized Queue Push/Pop:     1819.1 i/s
-Atomic Ruby Atomic Queue Push/Pop:     1492.8 i/s - 1.22x  slower
-
+      Synchronized Queue Push/Pop:     1771.0 i/s
+Atomic Ruby Atomic Queue Push/Pop:     1443.0 i/s - 1.23x  slower
 ```
 
 </details>
@@ -620,17 +619,17 @@ puts "Atomic Ruby Adaptive Thread Pool: #{adaptive_results[1].real.round(6)} sec
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atomic_thread_pool_benchmark.rb
 
-ruby version:            ruby 4.0.7 (2026-09-15 revision 229531a6cf) +YJIT +PRISM [arm64-darwin23]
+ruby version:            ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
 concurrent-ruby version: 1.3.8
-atomic-ruby version:     0.16.1
+atomic-ruby version:     0.16.2
 
 Fixed Pool Results:
-Concurrent Ruby Fixed Thread Pool: 5.147226 seconds
-Atomic Ruby Fixed Thread Pool:     4.743301 seconds
+Concurrent Ruby Fixed Thread Pool: 5.338105 seconds
+Atomic Ruby Fixed Thread Pool:     4.904286 seconds
 
 Adaptive Pool Results:
-Concurrent Ruby IO Thread Pool:   0.217971 seconds
-Atomic Ruby Adaptive Thread Pool: 0.227701 seconds
+Concurrent Ruby IO Thread Pool:   0.232318 seconds
+Atomic Ruby Adaptive Thread Pool: 0.250977 seconds
 ```
 
 </details>
@@ -682,13 +681,13 @@ puts "Atomic Ruby Atomic Count Down Latch: #{results[1].total.round(6)} CPU seco
 ```
 > bundle exec rake clobber && bundle exec rake compile && bundle exec ruby examples/atomic_count_down_latch_benchmark.rb
 
-ruby version:            ruby 4.0.6 (2026-07-14 revision 03b6d3f889) +YJIT +PRISM [arm64-darwin23]
+ruby version:            ruby 4.1.0 (2026-12-25 revision 4777f4eb20) +YJIT +PRISM [arm64-darwin25]
 concurrent-ruby version: 1.3.8
-atomic-ruby version:     0.16.1
+atomic-ruby version:     0.16.2
 
 Benchmark Results:
-Concurrent Ruby Count Down Latch:    0.000511 CPU seconds, 2.001465 elapsed seconds
-Atomic Ruby Atomic Count Down Latch: 0.023529 CPU seconds, 2.00364 elapsed seconds
+Concurrent Ruby Count Down Latch:    0.000851 CPU seconds, 2.005716 elapsed seconds
+Atomic Ruby Atomic Count Down Latch: 0.030894 CPU seconds, 2.003235 elapsed seconds
 ```
 
 </details>

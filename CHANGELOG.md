@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-28
+
 - Keep temporary `AtomicThreadPool` workers when short items finish during blocking work
 - Prevent Ractor-local GC from collecting shared `Atom` instances
 
