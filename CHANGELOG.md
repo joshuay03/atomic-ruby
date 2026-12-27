@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Prevent Ractor-local GC from collecting shared `Atom` instances
+
 ## [0.16.1] - 2026-10-18
 
 - Grow `AtomicThreadPool` until Ruby execution uses three quarters of one CPU

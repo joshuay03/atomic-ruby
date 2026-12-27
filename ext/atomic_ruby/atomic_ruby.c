@@ -79,11 +79,10 @@ static VALUE rb_cAtom_allocate(VALUE klass) {
 static VALUE rb_cAtom_initialize(VALUE self, VALUE value) {
   atomic_ruby_atom_t *atomic_ruby_atom;
   TypedData_Get_Struct(self, atomic_ruby_atom_t, &atomic_ruby_atom_type, atomic_ruby_atom);
-  RB_OBJ_WRITE(self, &atomic_ruby_atom->value, value);
 #ifdef ATOMIC_RUBY_RACTOR_SAFE
-  rb_obj_freeze(self);
-  FL_SET_RAW(self, RUBY_FL_SHAREABLE);
+  rb_ractor_make_shareable(self);
 #endif
+  RB_OBJ_WRITE(self, &atomic_ruby_atom->value, value);
   return self;
 }
 
