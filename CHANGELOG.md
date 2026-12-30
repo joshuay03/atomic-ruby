@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-30
+
 - Prevent lost wakeups in `AtomicConditionVariable#wait`
 
 ## [0.16.2] - 2026-12-28
