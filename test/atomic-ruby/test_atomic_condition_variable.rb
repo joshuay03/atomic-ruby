@@ -93,6 +93,29 @@ class TestAtomicConditionVariable < Minitest::Test
     assert_equal 0, condvar.waiter_count
   end
 
+  def test_wait_rechecks_predicate_after_early_signal
+    condvar = AtomicConditionVariable.new
+    predicate_calls = 0
+
+    waiter = Thread.new do
+      condvar.wait do
+        predicate_calls += 1
+        Thread.pass while predicate_calls == 2 && condvar.waiter_count == 1
+
+        predicate_calls > 2
+      end
+    end
+
+    Thread.pass until condvar.waiter_count == 1
+    assert condvar.signal
+
+    assert waiter.join(5)
+    assert_equal true, waiter.value
+    assert_equal 0, condvar.waiter_count
+  ensure
+    waiter&.kill
+  end
+
   def test_no_lost_wakeup_under_contention
     100.times do
       condvar = AtomicConditionVariable.new

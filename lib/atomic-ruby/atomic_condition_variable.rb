@@ -130,7 +130,7 @@ module AtomicRuby
               result = yield
               return result if result
 
-              Thread.stop
+              _park_waiter(waiter)
             end
           ensure
             _remove_waiter(waiter)

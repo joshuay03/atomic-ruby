@@ -440,6 +440,17 @@ static VALUE rb_cAtomicConditionVariable_add_waiter(VALUE self, VALUE thread) {
   return new_waiter;
 }
 
+static VALUE rb_cAtomicConditionVariable_park_waiter(VALUE self, VALUE waiter) {
+  atomic_ruby_condition_variable_t *atomic_ruby_condition_variable;
+  TypedData_Get_Struct(self, atomic_ruby_condition_variable_t, &atomic_ruby_condition_variable_type, atomic_ruby_condition_variable);
+  atomic_ruby_condition_variable_waiter_t *waiter_data;
+  TypedData_Get_Struct(waiter, atomic_ruby_condition_variable_waiter_t, &atomic_ruby_condition_variable_waiter_type, waiter_data);
+
+  if (atomic_ruby_condition_variable->head == waiter || waiter_data->prev != Qnil) return rb_thread_stop();
+
+  return Qnil;
+}
+
 static VALUE rb_cAtomicConditionVariable_remove_waiter(VALUE self, VALUE waiter) {
   atomic_ruby_condition_variable_t *atomic_ruby_condition_variable;
   TypedData_Get_Struct(self, atomic_ruby_condition_variable_t, &atomic_ruby_condition_variable_type, atomic_ruby_condition_variable);
@@ -808,6 +819,7 @@ RUBY_FUNC_EXPORTED void Init_atomic_ruby(void) {
   rb_define_alloc_func(rb_cAtomicConditionVariable, rb_cAtomicConditionVariable_allocate);
   rb_define_private_method(rb_cAtomicConditionVariable, "_initialize", rb_cAtomicConditionVariable_initialize, 0);
   rb_define_private_method(rb_cAtomicConditionVariable, "_add_waiter", rb_cAtomicConditionVariable_add_waiter, 1);
+  rb_define_private_method(rb_cAtomicConditionVariable, "_park_waiter", rb_cAtomicConditionVariable_park_waiter, 1);
   rb_define_private_method(rb_cAtomicConditionVariable, "_remove_waiter", rb_cAtomicConditionVariable_remove_waiter, 1);
   rb_define_private_method(rb_cAtomicConditionVariable, "_shift_thread", rb_cAtomicConditionVariable_shift_thread, 0);
   rb_define_private_method(rb_cAtomicConditionVariable, "_drain_threads", rb_cAtomicConditionVariable_drain_threads, 0);
